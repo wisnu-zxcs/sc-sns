@@ -57,12 +57,24 @@ Next.js 16, React 19, Tailwind 4, shadcn-style components, React Hook Form, Zod,
 7. SSW Food Manufacturing
 8. PWA and quality assurance
 
-## Phase 1 status
-Done: project setup, database schema and migrations, Google sign-in restricted to the owner, responsive shell,
-English and Indonesian interface, settings and learning goals.
+## Curriculum rules (Phase 2)
+- Learners see a lesson only when it, its module and its course are published.
+- A lesson stays locked until its prerequisite lessons, and every published lesson of its module's prerequisite
+  modules, are mastered. A locked lesson's content is never sent to the browser. Mastery arrives in Phase 3, so until
+  then every lesson with a prerequisite stays closed; `/admin` previews ignore locks.
+- Publishing needs content complete in both languages and published prerequisites. Circular prerequisites are refused.
+- Only unpublished, unused lessons can be deleted. References start unverified.
 
-Outstanding: first production deploy and a real Google sign-in check; an onboarding screen; installable PWA (Phase 8).
+## Status
+**Phase 1 (live):** setup, schema, owner-only Google sign-in (confirmed in production), shell, languages, settings.
 
-Verified: unit tests for access, settings, translations and database rules; type check, lint, build; browser run of
-sign-in, refusal of other accounts, saving settings, a second device and a phone layout, using a stand-in sign-in
+**Phase 2:** curriculum explorer, lesson workspace (furigana, romaji, device-voice pronunciation, Learning References),
+content editor for courses, modules, lessons, blocks, prerequisites and references, and five Hiragana drafts awaiting
+the owner's review.
+
+**Outstanding:** competencies, exercises and questions (Phase 3); vocabulary, kanji and grammar libraries (Phase 5,
+lessons use vocabulary blocks meanwhile); deleting courses, modules and references; onboarding screen; PWA (Phase 8).
+
+**Verified:** unit tests (access, settings, translations, database rules, locking, cycles, publishing, starter
+lessons); type check, lint, build; browser run of publishing, locking, editing and phone layout with a stand-in sign-in
 service and an in-memory Postgres.
