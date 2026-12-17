@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Specified Nihon-go Skills (SNS)
 
-## Getting Started
+Private, single-user Japanese learning system. Next.js, Neon Postgres, Drizzle, Neon Auth, Vercel.
+Design and plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-First, run the development server:
+## Deploy (Vercel)
+
+1. Add these files to the repository (replace the starter; delete `public/*.svg`).
+2. In Vercel, **Settings → Environment Variables**, for Production:
+
+   | Name | Value |
+   | --- | --- |
+   | `NEON_AUTH_BASE_URL` | Neon Console → production branch → Auth |
+   | `NEON_AUTH_COOKIE_SECRET` | 32+ random characters (`openssl rand -base64 32`), mark Sensitive |
+   | `ALLOWED_EMAIL` | your Google account's email |
+   | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | already set by the Neon integration |
+
+3. Deploy. The build applies database migrations first (`vercel-build`).
+4. Open `https://sc-sns.vercel.app` and choose **Continue with Google**.
+
+Neon Auth (production branch) has `https://sc-sns.vercel.app` as a trusted domain and email/password sign-up turned off.
+Add any new site address to its trusted domains, or Google sign-in cannot return to it.
+
+## Develop
 
 ```bash
+cp .env.example .env.local   # fill in; use the Neon `vercel-dev` branch and its Auth URL
+npm ci
+set -a; . ./.env.local; set +a
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`.
+After changing `db/schema.ts`: `npm run db:generate` and commit `drizzle/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Backups
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Neon's restore window on the current plan is 6 hours. Before risky changes, create a snapshot or branch in the
+Neon Console. Keep a periodic copy with `pg_dump "$DATABASE_URL_UNPOOLED" > sns-backup.sql`.
