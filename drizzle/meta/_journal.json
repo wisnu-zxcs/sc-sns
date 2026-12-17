@@ -15,6 +15,13 @@
       "when": 1797471579757,
       "tag": "0001_seed_ssw_field",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797497103397,
+      "tag": "0002_seed_hiragana_drafts",
+      "breakpoints": true
     }
   ]
 }

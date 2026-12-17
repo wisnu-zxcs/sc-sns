@@ -22,5 +22,6 @@ export const config = {
     "/ssw/:path*",
     "/progress/:path*",
     "/settings/:path*",
+    "/admin/:path*",
   ],
 };

@@ -21,6 +21,12 @@ Design and plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 Neon Auth (production branch) has `https://sc-sns.vercel.app` as a trusted domain and email/password sign-up turned off.
 Add any new site address to its trusted domains, or Google sign-in cannot return to it.
 
+## Add lessons
+
+Open **Content** (pencil icon). New content starts as a draft. To show a lesson under Curriculum, publish its course,
+module and the lesson itself. Vercel Preview deployments have no database or sign-in variables, so they only prove
+that a branch builds.
+
 ## Develop
 
 ```bash

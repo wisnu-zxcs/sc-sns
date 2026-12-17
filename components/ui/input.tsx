@@ -9,3 +9,6 @@ export const Input = ({ className, ...props }: ComponentProps<"input">) => (
 export const Select = ({ className, ...props }: ComponentProps<"select">) => (
   <select className={cn(field, className)} {...props} />
 );
+export const Textarea = ({ className, ...props }: ComponentProps<"textarea">) => (
+  <textarea className={cn(field, "py-2", className)} {...props} />
+);

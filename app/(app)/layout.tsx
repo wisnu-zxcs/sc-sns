@@ -1,4 +1,4 @@
-import { LogOut, Settings } from "lucide-react";
+import { LogOut, PenLine, Settings } from "lucide-react";
 import Link from "next/link";
 import { BottomNav, Sidebar } from "@/components/shell/navigation";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,9 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         <header className="flex items-center justify-between gap-2 border-b border-border bg-card px-4 py-2 md:px-8">
           <p className="truncate text-sm font-medium">{user.name || user.email}</p>
           <div className="flex items-center gap-1">
+            <Button asChild variant="ghost">
+              <Link href="/admin" aria-label={t.content.title}><PenLine aria-hidden className="size-4" /></Link>
+            </Button>
             <Button asChild variant="ghost">
               <Link href="/settings" aria-label={t.nav.settings}><Settings aria-hidden className="size-4" /></Link>
             </Button>
